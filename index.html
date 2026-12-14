@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frisiania Photography — Instelwiel &amp; Shoot Advies (v7.0)</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .select-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 8px;
+      min-height: 70px;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .select-btn:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+    .select-btn.active {
+      background: var(--accent-2);
+      border-color: #58a6ff;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(31, 111, 235, 0.4);
+    }
+    .select-btn small { font-size: 0.72rem; font-weight: 400; opacity: 0.9; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">📷</div>
+        <div>
+          <h1>Frisiania Photography <span class="version-pill">v7.0</span></h1>
+          <small>Canon EOS 250D · Synology NAS Suite</small>
+        </div>
+      </div>
+      <nav class="nav-bar">
+        <a class="btn primary" href="./index.html">📷 Start</a>
+        <a class="btn" href="./route.html">🗺️ Route &amp; Spots</a>
+        <a class="btn" href="./uitrusting.html">🎒 Inventaris</a>
+        <a class="btn" href="./drone.html">🚨 Zoom Alerts</a>
+        <a class="btn" href="./fotoclub.html">📘 Fotoclub</a>
+        <a class="btn" href="./portfolio.html">🖼️ Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- CAMERASTANDEN SELECTOR -->
+    <section class="card">
+      <div class="card-top">
+        <h3>🎛️ Canon EOS 250D Camerastanden</h3>
+        <span class="badge">Mode Selector</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0;">
+        Kies een camerastand op het instelwiel voor direct advies en instellingsrichtlijnen:
+      </p>
+
+      <div class="selector-grid">
+        <button class="select-btn active" onclick="selectMode('M', this)">M<small>Handmatig</small></button>
+        <button class="select-btn" onclick="selectMode('Av', this)">Av<small>Diafragma</small></button>
+        <button class="select-btn" onclick="selectMode('Tv', this)">Tv<small>Sluitertijd</small></button>
+        <button class="select-btn" onclick="selectMode('P', this)">P<small>Programma</small></button>
+        <button class="select-btn" onclick="selectMode('SCN', this)">SCN<small>Scènes</small></button>
+      </div>
+
+      <div class="alert-box ok" id="modeInfoBox">
+        <strong>Stand M (Handmatig):</strong> Volledige controle over Diafragma, Sluitertijd en ISO. Gebruiken bij Astrofotografie (Bahtinov-masker), Maanfoto's via Spotting Scope, Studio/Fototent en ND-grijsfilters.
+      </div>
+    </section>
+
+    <!-- SHOOT SCENARIO SELECTOR -->
+    <section class="card">
+      <div class="card-top">
+        <h3>🎯 Kies een Shoot Scenario &amp; Locatie</h3>
+        <span class="badge">Snelselectie</span>
+      </div>
+      <p style="color:var(--muted); font-size:0.88rem; margin:0 0 8px 0;">
+        Selecteer wat je gaat fotograferen om direct het beste stappenplan en apparatuuradvies te zien:
+      </p>
+
+      <div class="selector-grid">
+        <button class="select-btn active" onclick="selectScenario('strand_hond', this)">🐕 Strand<small>met Hond</small></button>
+        <button class="select-btn" onclick="selectScenario('natuur', this)">🌲 Natuur<small>Wildlife</small></button>
+        <button class="select-btn" onclick="selectScenario('astro', this)">🌟 Astro<small>Nachthemel</small></button>
+        <button class="select-btn" onclick="selectScenario('architectuur', this)">🏛️ Stad<small>Gebouwen</small></button>
+        <button class="select-btn" onclick="selectScenario('product', this)">📦 Studio<small>Fototent</small></button>
+        <button class="select-btn" onclick="selectScenario('bokeh', this)">✨ Bokeh<small>3D Filter</small></button>
+        <button class="select-btn" onclick="selectScenario('drone', this)">🚁 Drone<small>Mini 4 Pro</small></button>
+        <button class="select-btn" onclick="selectScenario('route', this)">🗺️ Route<small>Fotospots</small></button>
+      </div>
+
+      <div id="scenarioResultBox" class="alert-box ok" style="margin-top:12px;">
+        <strong>🐕 Strand / Zee met de hond:</strong> Stand Tv op 1/1000s tot 1/2000s om actie &amp; waterdruppels te bevriezen. Canon EF-S 55-250mm f/4-5.6 IS telezoom + CPL 58mm polarisatiefilter (tegen schittering op nat zand). Siliconen bodycase beschermt tegen stuifzand.
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <a id="actionLink" class="btn accent" href="./uitrusting.html?scenario=strand_hond">🎒 Vink Strandspullen aan &amp; Open Paklijst ➔</a>
+        <a class="btn" href="./drone.html">🚨 Zoom Alerts &amp; Weer</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Frisiania Photography · v7.0</span>
+    <span>NAS Pad: /web/fotoset/index.html</span>
+  </footer>
+
+  <script>
+    let activeScenario = 'strand_hond';
+
+    const modeTexts = {
+      'M': '<strong>Stand M (Handmatig):</strong> Volledige controle over Diafragma, Sluitertijd en ISO. Gebruiken bij Astrofotografie (Bahtinov-masker), Maanfoto\\'s via Spotting Scope, Studio/Fototent en ND-grijsfilters.',
+      'Av': '<strong>Stand Av (Diafragmaprioriteit):</strong> Jij kiest het diafragma (bijv. f/3.5 voor zachte achtergrond of f/8-f/11 voor scherpe landschappen), de camera regelt de sluitertijd.',
+      'Tv': '<strong>Stand Tv (Sluitertijdprioriteit):</strong> Jij kiest de sluitertijd (bijv. 1/1000s voor rennende honden of 1/500s op de boot), de camera regelt het diafragma.',
+      'P': '<strong>Stand P (Programma-automaat):</strong> Snelle stand voor onderweg waarbij ISO en flitser handmatig instelbaar blijven.',
+      'SCN': '<strong>Stand SCN (Speciale Scènes):</strong> Presets op de EOS 250D voor Portret, Nachtopname uit de hand en Macro.'
+    };
+
+    const scenarioData = {
+      'strand_hond': {
+        link: './uitrusting.html?scenario=strand_hond',
+        btnText: '🎒 Vink Strandspullen aan & Open Paklijst ➔',
+        text: '<strong>🐕 Strand / Zee met de hond:</strong> Stand Tv op 1/1000s tot 1/2000s om actie & waterdruppels te bevriezen. Canon EF-S 55-250mm f/4-5.6 IS telezoom + CPL 58mm polarisatiefilter (tegen schittering op nat zand). Siliconen bodycase beschermt tegen stuifzand.'
+      },
+      'natuur': {
+        link: './uitrusting.html?scenario=awd_dieren',
+        btnText: '🎒 Vink Natuurspullen aan & Open Paklijst ➔',
+        text: '<strong>🌲 Natuur & Wildlife (Damherten / AWD):</strong> Stand Tv (1/250s - 1/1000s) of Av (f/5.6). Canon EF-S 55-250mm IS op XS Monopod. Fotografeer op ooghoogte van het dier tijdens het Gouden Uur.'
+      },
+      'astro': {
+        link: './uitrusting.html?scenario=astro',
+        btnText: '🎒 Vink Astrospullen aan & Open Paklijst ➔',
+        text: '<strong>🌟 Astrofotografie & Nachthemel:</strong> Stand M, ISO 1600-3200, Sluitertijd ~15s (18mm f/3.5). Reisstatief + RS-60E3 kabelontspanner. Scherpstellen met 3D Bahtinov-masker op een heldere ster.'
+      },
+      'architectuur': {
+        link: './uitrusting.html?scenario=architectuur',
+        btnText: '🎒 Vink Stadspullen aan & Open Paklijst ➔',
+        text: '<strong>🏛️ Architectuur & Stadsgezichten:</strong> Stand Av f/8-f/11 op statief (ISO 100). Canon EF-S 18-55mm (op 18mm) of 0.45x Groothoek voorzetlens voor strakke verticale lijnen.'
+      },
+      'product': {
+        link: './uitrusting.html?scenario=studio',
+        btnText: '🎒 Vink Studiospullen aan & Open Paklijst ➔',
+        text: '<strong>📦 Studio & Productfotografie:</strong> Stand M (1/125s, f/8, ISO 100). Fototent set + 2x Studio-spots met slimme lampen + tafelstatief.'
+      },
+      'bokeh': {
+        link: './uitrusting.html?scenario=bokeh',
+        btnText: '🎒 Vink Bokehspullen aan & Open Paklijst ➔',
+        text: '<strong>✨ Creatief Bokeh:</strong> Stand Av, kleinste f-waarde op 55-250mm IS inzoomen naar 135-200mm. 3D-geprint bokeh-filter met hondenpootje of ster.'
+      },
+      'drone': {
+        link: './drone.html',
+        btnText: '🚨 Open Zoom Alerts & Drone Dashboard ➔',
+        text: '<strong>🚁 DJI Mini 4 Pro Drone:</strong> Controleer GoDrone no-flyzones en UAV Forecast wind op vlieghoogte. Reserve-accu\\'s bij koud weer in warme binnenzak bewaren.'
+      },
+      'route': {
+        link: './route.html',
+        btnText: '🗺️ Open Route & Fotospot Adviseur ➔',
+        text: '<strong>🗺️ Route & Fotospot Adviseur:</strong> Plan fotospots van A naar B (bijv. Nijmegen ➔ Düsseldorf) inclusief lensadvies en Google Maps navigatie.'
+      }
+    };
+
+    function selectMode(key, btn) {
+      document.querySelectorAll('.selector-grid button').forEach(b => {
+        if (['M','Av','Tv','P','SCN'].includes(b.textContent.split('\\n')[0].trim())) {
+          b.classList.remove('active');
+        }
+      });
+      btn.classList.add('active');
+      document.getElementById('modeInfoBox').innerHTML = modeTexts[key];
+    }
+
+    function selectScenario(key, btn) {
+      activeScenario = key;
+      document.querySelectorAll('.selector-grid button').forEach(b => {
+        if (!['M','Av','Tv','P','SCN'].includes(b.textContent.split('\\n')[0].trim())) {
+          b.classList.remove('active');
+        }
+      });
+      btn.classList.add('active');
+      const item = scenarioData[key];
+      if (item) {
+        document.getElementById('scenarioResultBox').innerHTML = item.text;
+        const a = document.getElementById('actionLink');
+        a.href = item.link;
+        a.textContent = item.btnText;
+      }
+    }
+  </script>
+</body>
+</html>
